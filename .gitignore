@@ -1,0 +1,14 @@
+# Angular
+node_modules/
+.angular/
+dist/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
