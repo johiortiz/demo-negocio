@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/quote-requests",
+      "destination": "https://demo-negocio-api.vercel.app/api/quote-requests"
+    }
+  ]
+}
