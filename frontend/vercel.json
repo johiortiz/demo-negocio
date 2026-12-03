@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/quote-requests",
-      "destination": "https://demo-negocio-api.vercel.app/api/quote-requests"
+      "destination": "https://demo-negocio-backend.vercel.app/api/quote-requests"
     }
   ]
 }
