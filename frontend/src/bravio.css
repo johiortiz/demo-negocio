@@ -1,0 +1,561 @@
+/* Bravío Ventanas · estilos del componente */
+
+:host {
+  --paper: #F4F1EA;
+  --surface: #FFFCF6;
+  --ink: #33322B;
+  --muted: #6B6236;
+  --line: #D6CDBF;
+  --accent: #413D2B;
+  --accent-hover: #33322B;
+  --content: 76rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  display: block;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+:host,
+:host * {
+  box-sizing: border-box;
+}
+
+.wrap,
+.hero {
+  width: min(calc(100% - var(--gutter) - var(--gutter)), var(--content));
+  margin-inline: auto;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  line-height: 1.25;
+}
+
+p {
+  color: var(--muted);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Cabecera */
+
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+header .wrap,
+header.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+header a:not(.button) {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+header a:not(.button):hover {
+  text-decoration: underline;
+}
+
+/* Portada: texto primero, fotografía después */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding-block: clamp(1.75rem, 4vw, 3.25rem) 0;
+}
+
+.hero-copy {
+  max-width: 52rem;
+}
+
+.hero-label {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 24ch;
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.35rem, 5vw, 4.75rem);
+  text-wrap: balance;
+}
+
+.hero-copy p {
+  max-width: 57ch;
+}
+
+.hero-description {
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  margin-block: 1.15rem 0.75rem;
+}
+
+.hero-copy small,
+.hero-visual figcaption {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.hero-visual {
+  min-width: 0;
+}
+
+.hero-visual img,
+.hero-image {
+  width: 100%;
+  height: clamp(15rem, 36vw, 29rem);
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.hero-visual figcaption {
+  padding-top: 0.4rem;
+}
+
+/* Botones y enlaces */
+
+.button,
+form button[type="submit"],
+form button:not([type]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.25rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+form button[type="submit"]:hover,
+form button:not([type]):hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.text-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Separación entre secciones */
+
+section.wrap:not(.hero) {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+/* Servicios: filas con separadores, sin cajas */
+
+.services-grid {
+  display: grid;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.service-card {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  align-items: baseline;
+  gap: 0.45rem 1.25rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.service-number {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Galería: un ejemplo destacado y dos columnas debajo */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+}
+
+.project-card {
+  min-width: 0;
+}
+
+.projects-grid > :is(.project-featured, .project-card:first-child) {
+  grid-column: 1 / -1;
+}
+
+.project-visual {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.projects-grid > :is(.project-featured, .project-card:first-child) .project-visual {
+  aspect-ratio: 16 / 7;
+}
+
+.project-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-copy {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  padding-top: 0.75rem;
+}
+
+/* Formulario */
+
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+}
+
+form :is(input, select, textarea) {
+  font: inherit;
+}
+
+form :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]),
+  select,
+  textarea
+) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #9c9284;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+form textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+form :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--accent);
+}
+
+form :is(button[type="submit"], button:not([type])) {
+  justify-self: start;
+}
+
+/* Pie */
+
+footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Móvil */
+
+@media (max-width: 760px) {
+  .service-card {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .service-card > :is(p, a, button):not(.service-number) {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 540px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-grid > :is(.project-featured, .project-card:first-child) .project-visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+  }
+}
+
+
+/* Márgenes de la portada */
+.hero {
+  --hero-inset: clamp(1rem, 3vw, 2.5rem);
+
+  padding-inline: var(--hero-inset);
+  padding-bottom: var(--hero-inset);
+  row-gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.hero-visual {
+  margin: 0;
+}
+
+.button.button-whatsapp {
+  border-color: #315044;
+  background: transparent;
+  color: #315044;
+}
+
+.button.button-whatsapp:hover {
+  border-color: #315044;
+  background: #e6eee8;
+  color: #223b31;
+}
+
+form + .button-whatsapp {
+  margin-top: 1rem;
+}
+
+/* Portada: fondo marfil y detalle amarillo encima de la zona */
+.hero {
+  background: #F4F1EA;
+}
+
+.hero-area::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-bottom: 0.6rem;
+  background: #EBC301;
+}
+
+/* Bravío · ritmo de página */
+#servicios,
+#trabajos,
+#proceso,
+#presupuesto {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+  border-top: 1px solid var(--line, #D6CDBF);
+}
+
+#presupuesto {
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+/* Servicios: filas, no tarjetas */
+#servicios .grid {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+#servicios .grid > article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  align-items: baseline;
+  gap: 0.5rem clamp(1rem, 3vw, 2rem);
+  padding: 1.1rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line, #D6CDBF);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#servicios .grid > article:first-child {
+  border-top: 1px solid var(--line, #D6CDBF);
+}
+
+#servicios article a,
+#trabajos .project-copy a {
+  color: #413D2B;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+/* Galería: primero una panorámica, luego dos columnas */
+#trabajos .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+}
+
+#trabajos .project-card {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#trabajos .project-card:first-child {
+  grid-column: 1 / -1;
+}
+
+#trabajos .project-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.35rem;
+}
+
+#trabajos .project-card:first-child > img {
+  aspect-ratio: 21 / 9;
+}
+
+#trabajos .project-copy {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  padding: 0.9rem 0 0;
+  background: transparent;
+}
+
+/* Pasos: numeración visible sin cajas pesadas */
+#proceso .process-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#proceso .process-step {
+  padding: 0.9rem 0 0;
+  border: 0;
+  border-top: 2px solid #C0A520;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#proceso .step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: #EBC301;
+  color: #33322B;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 700px) {
+  #servicios .grid > article,
+  #trabajos .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #trabajos .project-card:first-child > img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+#hero-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
